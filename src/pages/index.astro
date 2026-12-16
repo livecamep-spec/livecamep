@@ -1,0 +1,245 @@
+---
+import { getAllCameras } from '../lib/cameras';
+
+const cameras = await getAllCameras();
+const pageTitle = 'ライブカメップ｜スキー・釣り・キャンプ・鉄道・絶景のレジャーライブカメラ地図';
+const pageDescription = 'スキー場の積雪、釣り・海の波情報、キャンプ場の天気、鉄道、絶景スポットの現在の様子を地図上からリアルタイムで確認できるレジャー特化型ライブカメラマップです。';
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; height: 100vh; overflow: hidden; position: relative; color: #334155; }
+    #map { width: 100%; height: 100%; z-index: 1; }
+
+    /* 左上のフローティングブランド＆リストパネル */
+    .floating-left {
+      position: absolute; top: 16px; left: 16px; z-index: 1000;
+      width: 270px; max-height: calc(100vh - 120px);
+      display: flex; flex-direction: column; gap: 10px;
+      pointer-events: none;
+    }
+    .brand-card, .list-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      pointer-events: auto;
+    }
+    .brand-title { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 800; color: #ea580c; }
+    .brand-sub { font-size: 0.75rem; color: #64748b; margin-top: 4px; line-height: 1.4; }
+    .live-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: bold; color: #ea580c; margin-top: 8px; }
+    .live-dot { width: 8px; height: 8px; background: #ef4444; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+    .list-card { flex: 1; overflow-y: auto; padding: 10px 12px; }
+    .list-header { font-size: 0.75rem; font-weight: bold; color: #64748b; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9; margin-bottom: 6px; }
+    .cam-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 6px; border-radius: 8px; cursor: pointer;
+      transition: background 0.15s; font-size: 0.8rem;
+    }
+    .cam-item:hover { background: #fff7ed; }
+    .cam-rank {
+      min-width: 20px; height: 20px; border-radius: 50%;
+      background: #ffedd5; color: #ea580c; font-weight: bold; font-size: 0.7rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cam-name { font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 下部中央のフローティングジャンルバー */
+    .floating-bottom {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 1000; max-width: 94vw;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+      display: flex; gap: 8px; overflow-x: auto;
+    }
+    .filter-btn {
+      padding: 6px 14px; border-radius: 20px;
+      border: 1px solid #e2e8f0; background: #fff;
+      font-size: 0.8rem; font-weight: 700; color: #475569;
+      cursor: pointer; white-space: nowrap; transition: all 0.2s;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .filter-btn:hover { border-color: #fb923c; color: #ea580c; }
+    .filter-btn.active { background: #ea580c; color: #fff; border-color: #ea580c; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3); }
+    .count-pill { font-size: 0.7rem; opacity: 0.85; }
+
+    /* クラスターマーカー（とまり木風のオレンジ円） */
+    .custom-cluster {
+      background: rgba(234, 88, 12, 0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .custom-cluster div {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #ea580c; color: #fff; font-weight: bold; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* ポップアップデザイン */
+    .popup-content { min-width: 220px; }
+    .popup-genre { display: inline-block; font-size: 0.72rem; background: #ffedd5; color: #c2410c; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; font-weight: bold; }
+    .popup-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 6px; color: #0f172a; }
+    .popup-desc { font-size: 0.8rem; color: #475569; margin-bottom: 10px; line-height: 1.4; }
+    .popup-link { display: block; text-align: center; background: #ea580c; color: #fff !important; text-decoration: none; padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: bold; }
+
+    /* スマホ表示時の最適化 */
+    @media (max-width: 640px) {
+      .floating-left { width: calc(100vw - 32px); top: 12px; left: 16px; }
+      .list-card { display: none; }
+      .floating-bottom { bottom: 20px; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-left">
+    <div class="brand-card">
+      <div class="brand-title">📍 ライブカメップ <span style="font-weight:400; color:#cbd5e1;">|</span> <span style="color:#ea580c;">レジャー</span></div>
+      <div class="brand-sub">各地のカメラから、遊び場の「いま」を確認。ピンをタップするとライブ映像が見られます</div>
+      <div class="live-badge"><span class="live-dot"></span> 現在 {cameras.length} ヶ所が配信中</div>
+    </div>
+
+    <div class="list-card">
+      <div class="list-header">ピックアップスポット（クリックで移動）</div>
+      <div id="spot-list"></div>
+    </div>
+  </div>
+
+  <div class="floating-bottom" id="filter-bar">
+    <button class="filter-btn active" data-genre="all">すべて <span class="count-pill" id="cnt-all"></span></button>
+    <button class="filter-btn" data-genre="ski">⛷️ スキー <span class="count-pill" id="cnt-ski"></span></button>
+    <button class="filter-btn" data-genre="fishing_sea">🎣 釣り・海 <span class="count-pill" id="cnt-fishing_sea"></span></button>
+    <button class="filter-btn" data-genre="camp">⛺ キャンプ <span class="count-pill" id="cnt-camp"></span></button>
+    <button class="filter-btn" data-genre="train">🚃 鉄道 <span class="count-pill" id="cnt-train"></span></button>
+    <button class="filter-btn" data-genre="scenic">🗻 絶景・観光 <span class="count-pill" id="cnt-scenic"></span></button>
+  </div>
+
+  <div id="map"></div>
+
+  <script id="cameras-data" type="application/json" set:html={JSON.stringify(cameras)}></script>
+  <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script is:inline src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script is:inline>
+    const camerasData = JSON.parse(document.getElementById('cameras-data').textContent);
+
+    // ズームコントロールを右下（とまり木風）に配置
+    const map = L.map('map', { zoomControl: false }).setView([36.5, 137.8], 5);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    // 国土地理院の淡色地図タイル（とまり木と同じ見やすい白ベース地図）
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      attribution: '&copy; 国土地理院 | Leaflet',
+      maxZoom: 18
+    }).addTo(map);
+
+    // マーカークラスター（オレンジの丸数字グループ）
+    const markersCluster = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 45,
+      iconCreateFunction: function(cluster) {
+        const count = cluster.getChildCount();
+        return L.divIcon({
+          html: '<div>' + count + '</div>',
+          className: 'custom-cluster',
+          iconSize: L.point(40, 40)
+        });
+      }
+    });
+    map.addLayer(markersCluster);
+
+    const genreConfig = {
+      ski: { label: '⛷️ スキー', color: '#0284c7' },
+      fishing_sea: { label: '🎣 釣り・海', color: '#0d9488' },
+      camp: { label: '⛺ キャンプ', color: '#16a34a' },
+      train: { label: '🚃 鉄道', color: '#9333ea' },
+      scenic: { label: '🗻 絶景・観光', color: '#e11d48' }
+    };
+
+    // ジャンル別件数の表示
+    document.getElementById('cnt-all').textContent = camerasData.length;
+    Object.keys(genreConfig).forEach(g => {
+      const el = document.getElementById('cnt-' + g);
+      if (el) el.textContent = camerasData.filter(c => c.genre === g).length;
+    });
+
+    function createPinIcon(color) {
+      return L.divIcon({
+        className: 'custom-pin',
+        html: `<div style="width:24px;height:24px;background:${color};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,0.3);"></div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 24],
+        popupAnchor: [0, -24]
+      });
+    }
+
+    function renderMarkers(selectedGenre) {
+      markersCluster.clearLayers();
+      const spotListEl = document.getElementById('spot-list');
+      spotListEl.innerHTML = '';
+
+      const filtered = selectedGenre === 'all'
+        ? camerasData
+        : camerasData.filter(cam => cam.genre === selectedGenre);
+
+      filtered.forEach((cam, idx) => {
+        const lat = parseFloat(cam.lat);
+        const lng = parseFloat(cam.lng);
+        if (isNaN(lat) || isNaN(lng)) return;
+
+        const conf = genreConfig[cam.genre] || { label: cam.genre, color: '#ea580c' };
+        const marker = L.marker([lat, lng], { icon: createPinIcon(conf.color) });
+
+        const popupHtml = `
+          <div class="popup-content">
+            <span class="popup-genre">${conf.label} / ${cam.prefecture}</span>
+            <div class="popup-title">${cam.title}</div>
+            <div class="popup-desc">${cam.description.slice(0, 60)}...</div>
+            <a href="/camera/${cam.slug}" class="popup-link">ライブ映像・詳細を見る →</a>
+          </div>
+        `;
+        marker.bindPopup(popupHtml);
+        markersCluster.addLayer(marker);
+
+        // 左パネルのリストにも追加（上位15件）
+        if (idx < 15) {
+          const item = document.createElement('div');
+          item.className = 'cam-item';
+          item.innerHTML = `<span class="cam-rank">${idx + 1}</span><span class="cam-name">${cam.title}</span>`;
+          item.addEventListener('click', () => {
+            map.setView([lat, lng], 13);
+            setTimeout(() => marker.openPopup(), 300);
+          });
+          spotListEl.appendChild(item);
+        }
+      });
+    }
+
+    renderMarkers('all');
+
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMarkers(btn.getAttribute('data-genre'));
+      });
+    });
+  </script>
+</body>
+</html>
