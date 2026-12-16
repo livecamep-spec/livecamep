@@ -80,16 +80,16 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
     .count-pill { font-size: 0.7rem; opacity: 0.85; }
 
     /* クラスターマーカー（とまり木風のオレンジ円） */
-    .custom-cluster {
-      background: rgba(234, 88, 12, 0.25);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
+        .custom-cluster {
+      background: rgba(234, 88, 12, 0.25) !important;
+      border-radius: 50% !important;
+      display: flex !important; align-items: center; justify-content: center;
     }
     .custom-cluster div {
       width: 32px; height: 32px; border-radius: 50%;
-      background: #ea580c; color: #fff; font-weight: bold; font-size: 0.8rem;
+      background: #ea580c; color: #fff; font-weight: bold; font-size: 0.85rem;
       display: flex; align-items: center; justify-content: center;
-      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     }
 
     /* ポップアップデザイン */
@@ -115,7 +115,7 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
 <body>
   <div class="floating-left">
     <div class="brand-card">
-      <div class="brand-title">📍 ライブカメップ <span style="font-weight:400; color:#cbd5e1;">|</span> <span style="color:#ea580c;">レジャー</span></div>
+      <div class="brand-title" style="white-space:nowrap; font-size:1.05rem;">📍 ライブカメップ <span style="font-weight:400; color:#cbd5e1;">|</span> <span style="color:#ea580c;">レジャー</span></div>
       <div class="brand-sub">各地のカメラから、遊び場の「いま」を確認。ピンをタップするとライブ映像が見られます</div>
       <div class="live-badge"><span class="live-dot"></span> 現在 {cameras.length} ヶ所が配信中</div>
     </div>
