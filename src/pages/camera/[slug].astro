@@ -1,0 +1,97 @@
+---
+import { getAllCameras, type CameraItem } from '../../lib/cameras';
+
+export async function getStaticPaths() {
+  const cameras = await getAllCameras();
+  return cameras.map((camera) => ({
+    params: { slug: camera.slug },
+    props: { camera },
+  }));
+}
+
+interface Props {
+  camera: CameraItem;
+}
+
+const { camera } = Astro.props;
+
+const pageTitle = `【ライブカメラ】${camera.title}の現在の様子・混雑状況｜ライブカメップ`;
+const pageDescription = `${camera.prefecture}の「${camera.title}」のリアルタイム映像・現地の状況を地図で確認できます。${camera.description}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Place",
+  "name": camera.title,
+  "description": pageDescription,
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": Number(camera.lat),
+    "longitude": Number(camera.lng)
+  }
+};
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="canonical" href={canonicalURL} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content={canonicalURL} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+
+<body style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 16px;">
+  <header>
+    <a href="/">← ライブカメップ（全体地図）に戻る</a>
+  </header>
+
+  <main>
+    <p><span>{camera.prefecture}</span> / <span>{camera.genre}</span></p>
+    <h1>{camera.title}</h1>
+
+    {camera.youtube_id ? (
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 16px 0;">
+        <iframe
+          src={`https://www.youtube.com/embed/${camera.youtube_id}`}
+          title={camera.title}
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    ) : (
+      <div style="padding: 24px; background: #f4f4f4; border-radius: 8px; margin: 16px 0; text-align: center;">
+        <p>このカメラは公式サイトにてライブ映像・最新画像が公開されています。</p>
+      </div>
+    )}
+
+    {camera.official_url && (
+      <p>
+        <a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background: #0066cc; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">
+          公式ライブカメラページを開く ↗
+        </a>
+      </p>
+    )}
+
+    <section style="margin-top: 24px; line-height: 1.7;">
+      <h2>{camera.title}の見どころ・確認ポイント</h2>
+      <p>{camera.description}</p>
+    </section>
+
+    <section style="margin-top: 32px; padding: 16px; border: 1px solid #ddd; border-radius: 8px;">
+      <h3>お出かけ・現地の準備</h3>
+      <ul>
+        <li><a href="#">{camera.prefecture}・周辺の宿泊施設を探す（楽天トラベル）</a></li>
+        <li><a href="#">雪道・ドライブの必須アイテムを見る（Amazon）</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,11 +1,110 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { getAllCameras } from '../lib/cameras';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const cameras = await getAllCameras();
+const pageTitle = 'ライブカメップ｜道路の渋滞・スキー場・アウトドアのライブカメラ地図';
+const pageDescription = '全国の道路渋滞・雪道状況・スキー場のゲレンデ・キャンプ場や海の現在の様子を地図上からリアルタイムで確認できるライブカメラマップです。';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    header { background: #1e293b; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; }
+    header h1 { font-size: 1.1rem; font-weight: bold; }
+    .filter-bar { background: #f8fafc; padding: 8px 12px; display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid #e2e8f0; z-index: 1000; }
+    .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.85rem; font-weight: bold; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .filter-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    #map { flex: 1; width: 100%; z-index: 1; }
+    .popup-content { min-width: 200px; }
+    .popup-genre { display: inline-block; font-size: 0.75rem; background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; }
+    .popup-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 6px; }
+    .popup-desc { font-size: 0.8rem; color: #475569; margin-bottom: 10px; line-height: 1.4; }
+    .popup-link { display: block; text-align: center; background: #0284c7; color: #fff !important; text-decoration: none; padding: 8px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📍 ライブカメップ</h1>
+    <span style="font-size: 0.75rem; color: #cbd5e1;">登録数: {cameras.length}件</span>
+  </header>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-genre="all">すべて</button>
+    <button class="filter-btn" data-genre="ski">⛷️ スキー場</button>
+    <button class="filter-btn" data-genre="road">🚗 道路・渋滞</button>
+    <button class="filter-btn" data-genre="outdoor">⛺ アウトドア</button>
+  </div>
+
+  <div id="map"></div>
+
+  <script id="cameras-data" type="application/json" set:html={JSON.stringify(cameras)}></script>
+
+  <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script is:inline>
+    const camerasData = JSON.parse(document.getElementById('cameras-data').textContent);
+    const map = L.map('map').setView([36.2048, 138.2529], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+
+    const genreLabels = {
+      ski: '⛷️ スキー場',
+      road: '🚗 道路・渋滞',
+      outdoor: '⛺ アウトドア'
+    };
+
+    function renderMarkers(selectedGenre) {
+      markersLayer.clearLayers();
+
+      const filtered = selectedGenre === 'all'
+        ? camerasData
+        : camerasData.filter(cam => cam.genre === selectedGenre);
+
+      filtered.forEach(cam => {
+        const lat = parseFloat(cam.lat);
+        const lng = parseFloat(cam.lng);
+        if (isNaN(lat) || isNaN(lng)) return;
+
+        const marker = L.marker([lat, lng]);
+        const genreText = genreLabels[cam.genre] || cam.genre;
+
+        const popupHtml = `
+          <div class="popup-content">
+            <span class="popup-genre">${genreText} / ${cam.prefecture}</span>
+            <div class="popup-title">${cam.title}</div>
+            <div class="popup-desc">${cam.description.slice(0, 60)}...</div>
+            <a href="/camera/${cam.slug}" class="popup-link">ライブ映像・詳細を見る →</a>
+          </div>
+        `;
+
+        marker.bindPopup(popupHtml);
+        markersLayer.addLayer(marker);
+      });
+    }
+
+    renderMarkers('all');
+
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const genre = btn.getAttribute('data-genre');
+        renderMarkers(genre);
+      });
+    });
+  </script>
+</body>
+</html>
