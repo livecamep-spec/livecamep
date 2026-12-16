@@ -93,6 +93,11 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
     }
 
     /* ポップアップデザイン */
+    .leaflet-popup-content-wrapper { border-radius: 12px !important; padding: 0 !important; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.2) !important; }
+    .leaflet-popup-content { margin: 0 !important; width: 240px !important; }
+    .popup-thumb { width: 100%; height: 135px; object-fit: cover; display: block; background: #1e293b; }
+    .popup-body { padding: 10px 12px 12px; }
+
     .popup-content { min-width: 220px; }
     .popup-genre { display: inline-block; font-size: 0.72rem; background: #ffedd5; color: #c2410c; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; font-weight: bold; }
     .popup-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 6px; color: #0f172a; }
@@ -205,15 +210,25 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
         const conf = genreConfig[cam.genre] || { label: cam.genre, color: '#ea580c' };
         const marker = L.marker([lat, lng], { icon: createPinIcon(conf.color) });
 
+        const thumbUrl = cam.youtube_id
+          ? `https://img.youtube.com/vi/${cam.youtube_id}/mqdefault.jpg`
+          : "";
+        const thumbHtml = thumbUrl
+          ? `<img src="${thumbUrl}" alt="${cam.title}" class="popup-thumb" loading="lazy" />`
+          : `<div class="popup-thumb" style="display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;background:linear-gradient(135deg,#1e293b,#334155);">${conf.label.split(" ")[0]}</div>`;
+
         const popupHtml = `
           <div class="popup-content">
-            <span class="popup-genre">${conf.label} / ${cam.prefecture}</span>
-            <div class="popup-title">${cam.title}</div>
-            <div class="popup-desc">${cam.description.slice(0, 60)}...</div>
-            <a href="/camera/${cam.slug}" class="popup-link">ライブ映像・詳細を見る →</a>
+            ${thumbHtml}
+            <div class="popup-body">
+              <span class="popup-genre">${conf.label} / ${cam.prefecture}</span>
+              <div class="popup-title">${cam.title}</div>
+              <a href="/camera/${cam.slug}" class="popup-link">ライブ映像を見る →</a>
+            </div>
           </div>
         `;
         marker.bindPopup(popupHtml);
+        marker.on("mouseover", function() { this.openPopup(); });
         markersCluster.addLayer(marker);
 
         // 左パネルのリストにも追加（上位15件）
