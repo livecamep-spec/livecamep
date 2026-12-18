@@ -83,14 +83,48 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
         .custom-cluster {
       background: rgba(234, 88, 12, 0.25) !important;
       border-radius: 50% !important;
-      display: flex !important; align-items: center; justify-content: center;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
     .custom-cluster div {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: #ea580c; color: #fff; font-weight: bold; font-size: 0.85rem;
-      display: flex; align-items: center; justify-content: center;
-      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 50% !important;
+      background: #ea580c !important;
+      color: #fff !important;
+      font-weight: bold !important;
+      font-size: 12px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 !important;
+      line-height: 1 !important;
+      border: 2px solid #fff !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3) !important;
     }
+    .custom-pin {
+      background: transparent !important;
+      border: none !important;
+    }
+    .pin-wrapper {
+      position: relative;
+      width: 28px;
+      height: 38px;
+    }
+    .pin-number {
+      position: absolute;
+      top: 5px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 18px;
+      pointer-events: none;
+    }
+    .custom-pin { background: transparent !important; border: none !important; }
 
     /* ポップアップデザイン */
     .leaflet-popup-content-wrapper { border-radius: 12px !important; padding: 0 !important; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.2) !important; }
@@ -160,9 +194,12 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
       iconCreateFunction: function(cluster) {
         const count = cluster.getChildCount();
         return L.divIcon({
-          html: '<div>' + count + '</div>',
-          className: 'custom-cluster',
-          iconSize: L.point(40, 40)
+          html: `<div style="width:36px;height:36px;border-radius:50%;background:rgba(234,88,12,0.25);display:flex;align-items:center;justify-content:center;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#ea580c;color:#fff;font-weight:bold;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);line-height:1;">${count}</div>
+          </div>`,
+          className: "custom-cluster-inline",
+          iconSize: L.point(36, 36),
+          iconAnchor: L.point(18, 18)
         });
       }
     });
@@ -183,13 +220,21 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
       if (el) el.textContent = camerasData.filter(c => c.genre === g).length;
     });
 
-    function createPinIcon(color) {
+    function createPinIcon(color, number) {
+      const numHtml = number ? `<span class="pin-number">${number}</span>` : "";
       return L.divIcon({
-        className: 'custom-pin',
-        html: `<div style="width:24px;height:24px;background:${color};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,0.3);"></div>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 24],
-        popupAnchor: [0, -24]
+        className: "custom-pin",
+        html: `
+          <div class="pin-wrapper">
+            <svg viewBox="0 0 28 38" width="28" height="38" style="display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.35));">
+              <path d="M14 1C6.8 1 1 6.8 1 14c0 9.5 13 22.5 13 22.5S27 23.5 27 14C27 6.8 21.2 1 14 1z" fill="${color}" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+            ${numHtml}
+          </div>
+        `,
+        iconSize: [28, 38],
+        iconAnchor: [14, 38],
+        popupAnchor: [0, -34]
       });
     }
 
@@ -198,9 +243,18 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
       const spotListEl = document.getElementById('spot-list');
       spotListEl.innerHTML = '';
 
-      const filtered = selectedGenre === 'all'
+      const rawFiltered = selectedGenre === 'all'
         ? camerasData
         : camerasData.filter(cam => cam.genre === selectedGenre);
+
+      // 重複カメラを除外（titleまたはslugでユニーク化）
+      const seen = new Set();
+      const filtered = rawFiltered.filter(cam => {
+        const key = cam.slug || cam.title;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
 
       filtered.forEach((cam, idx) => {
         const lat = parseFloat(cam.lat);
@@ -208,7 +262,8 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
         if (isNaN(lat) || isNaN(lng)) return;
 
         const conf = genreConfig[cam.genre] || { label: cam.genre, color: '#ea580c' };
-        const marker = L.marker([lat, lng], { icon: createPinIcon(conf.color) });
+        const rankNum = idx < 15 ? idx + 1 : null;
+        const marker = L.marker([lat, lng], { icon: createPinIcon(conf.color, rankNum) });
 
         const thumbUrl = cam.youtube_id
           ? `https://img.youtube.com/vi/${cam.youtube_id}/mqdefault.jpg`
