@@ -220,18 +220,15 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
       if (el) el.textContent = camerasData.filter(c => c.genre === g).length;
     });
 
-    function createPinIcon(color, number) {
-      const numHtml = number
-        ? `<span style="position:absolute;top:5px;left:0;width:100%;text-align:center;color:#ffffff;font-size:12px;font-weight:800;line-height:18px;pointer-events:none;">${number}</span>`
-        : "";
+    function createPinIcon(color) {
       return L.divIcon({
         className: "custom-pin",
         html: `
           <div style="position:relative;width:28px;height:38px;">
             <svg viewBox="0 0 28 38" width="28" height="38" style="display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.35));">
               <path d="M14 1C6.8 1 1 6.8 1 14c0 9.5 13 22.5 13 22.5S27 23.5 27 14C27 6.8 21.2 1 14 1z" fill="${color}" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="14" cy="14" r="5" fill="#ffffff" />
             </svg>
-            ${numHtml}
           </div>
         `,
         iconSize: [28, 38],
@@ -267,11 +264,8 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
         const rankNum = idx < 15 ? idx + 1 : null;
         const marker = L.marker([lat, lng], { icon: createPinIcon(conf.color, rankNum) });
 
-        const thumbUrl = cam.youtube_id
-          ? `https://img.youtube.com/vi/${cam.youtube_id}/mqdefault.jpg`
-          : "";
-        const thumbHtml = thumbUrl
-          ? `<img src="${thumbUrl}" alt="${cam.title}" class="popup-thumb" loading="lazy" />`
+        const thumbHtml = cam.youtube_id
+          ? `<iframe class="popup-thumb" src="https://www.youtube.com/embed/${cam.youtube_id}?rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
           : `<div class="popup-thumb" style="display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;background:linear-gradient(135deg,#1e293b,#334155);">${conf.label.split(" ")[0]}</div>`;
 
         const popupHtml = `
