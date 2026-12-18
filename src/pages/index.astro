@@ -265,7 +265,7 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
         const marker = L.marker([lat, lng], { icon: createPinIcon(conf.color, rankNum) });
 
         const thumbHtml = cam.youtube_id
-          ? `<iframe class="popup-thumb" src="https://www.youtube.com/embed/${cam.youtube_id}?rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+          ? `<iframe class="popup-thumb" src="https://www.youtube.com/embed/${cam.youtube_id}?autoplay=1&mute=1&playsinline=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
           : `<div class="popup-thumb" style="display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;background:linear-gradient(135deg,#1e293b,#334155);">${conf.label.split(" ")[0]}</div>`;
 
         const popupHtml = `
@@ -279,6 +279,7 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
           </div>
         `;
         marker.bindPopup(popupHtml);
+        marker.on("mouseover", function() { this.openPopup(); });
         
         markersCluster.addLayer(marker);
 
