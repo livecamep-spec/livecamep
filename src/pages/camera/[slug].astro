@@ -54,7 +54,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
     )}
     <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0;">
       {camera.official_url && (<a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 20px; background: #088f8b; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">公式ライブカメラページを開く ↗</a>)}
-      {camera.affiliate_url && (<a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 12px 20px; background: #ea580c; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">{camera.affiliate_label || '周辺の宿・体験を予約する →'}</a>)}
+      {camera.affiliate_url && (<a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 12px 20px; background: #088f8b; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">{camera.affiliate_label || '周辺の宿・体験を予約する →'}</a>)}
     </div>
     {camera.genre === "ski" && (
       <div style="margin: 18px 0; padding: 16px 18px; background: #e6f7f6; border: 1px solid #99e2df; border-radius: 8px;">
