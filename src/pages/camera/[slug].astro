@@ -1,37 +1,19 @@
 ---
 import { getAllCameras, type CameraItem } from '../../lib/cameras';
-
+import AdSlot from '../../components/AdSlot.astro';
 export async function getStaticPaths() {
   const cameras = await getAllCameras();
-  return cameras.map((camera) => ({
-    params: { slug: camera.slug },
-    props: { camera },
-  }));
+  return cameras.map((camera) => ({ params: { slug: camera.slug }, props: { camera } }));
 }
-
-interface Props {
-  camera: CameraItem;
-}
-
+interface Props { camera: CameraItem; }
 const { camera } = Astro.props;
-
+const genreLabels: Record<string, string> = { ski: 'スキー・雪山', fishing_sea: '海・釣り場', camp: 'キャンプ・自然', train: '鉄道', scenic: '絶景・観光' };
+const genreName = genreLabels[camera.genre] || camera.genre;
 const pageTitle = `【ライブカメラ】${camera.title}の現在の様子・混雑状況｜ライブカメップ`;
 const pageDescription = `${camera.prefecture}の「${camera.title}」のリアルタイム映像・現地の状況を地図で確認できます。${camera.description}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Place",
-  "name": camera.title,
-  "description": pageDescription,
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": Number(camera.lat),
-    "longitude": Number(camera.lng)
-  }
-};
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url.href;
+const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": camera.title, "description": pageDescription, "geo": { "@type": "GeoCoordinates", "latitude": Number(camera.lat), "longitude": Number(camera.lng) } };
 ---
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -40,58 +22,34 @@ const jsonLd = {
   <title>{pageTitle}</title>
   <meta name="description" content={pageDescription} />
   <link rel="canonical" href={canonicalURL} />
-  <meta property="og:title" content={pageTitle} />
-  <meta property="og:description" content={pageDescription} />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content={canonicalURL} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
-
-<body style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 16px;">
-  <header>
-    <a href="/">← ライブカメップ（全体地図）に戻る</a>
-  </header>
-
-  <main>
-    <p><span>{camera.prefecture}</span> / <span>{camera.genre}</span></p>
-    <h1>{camera.title}</h1>
-
+<body style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px 16px; line-height: 1.7; color: #1e293b; background: #f8fafc;">
+  <header style="margin-bottom: 16px;"><a href="/" style="color: #0284c7; text-decoration: none; font-weight: 600;">← ライブカメップ（全体地図）に戻る</a></header>
+  <main style="background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+    <p style="margin: 0 0 6px; font-size: 0.9rem; color: #64748b; font-weight: 600;">{camera.prefecture} / {genreName}</p>
+    <h1 style="margin: 0 0 16px; font-size: 1.5rem; color: #0f172a;">{camera.title}</h1>
     {camera.youtube_id ? (
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 16px 0;">
-        <iframe
-          src={`https://www.youtube.com/embed/${camera.youtube_id}`}
-          title={camera.title}
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 16px 0; border-radius: 8px; background: #000;">
+        <iframe src={`https://www.youtube.com/embed/${camera.youtube_id}?rel=0`} title={camera.title} style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
       </div>
     ) : (
-      <div style="padding: 24px; background: #f4f4f4; border-radius: 8px; margin: 16px 0; text-align: center;">
-        <p>このカメラは公式サイトにてライブ映像・最新画像が公開されています。</p>
-      </div>
+      <div style="padding: 28px 20px; background: #f1f5f9; border-radius: 8px; margin: 16px 0; text-align: center; border: 1px dashed #cbd5e1;"><p style="margin: 0; font-weight: 600;">このスポットは公式サイトにてライブ映像・最新画像が公開されています。</p></div>
     )}
-
-    {camera.official_url && (
-      <p>
-        <a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background: #0066cc; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">
-          公式ライブカメラページを開く ↗
-        </a>
-      </p>
-    )}
-
-    <section style="margin-top: 24px; line-height: 1.7;">
-      <h2>{camera.title}の見どころ・確認ポイント</h2>
-      <p>{camera.description}</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0;">
+      {camera.official_url && (<a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 20px; background: #0284c7; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">公式ライブカメラページを開く ↗</a>)}
+      {camera.affiliate_url && (<a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 12px 20px; background: #ea580c; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">{camera.affiliate_label || '周辺の宿・体験を予約する →'}</a>)}
+    </div>
+    <AdSlot slotId="detail-top" format="auto" />
+    <section style="margin-top: 24px;">
+      <h2 style="font-size: 1.15rem; border-left: 4px solid #ea580c; padding-left: 10px;">{camera.title}の見どころ・確認ポイント</h2>
+      <p>{camera.description || `${camera.prefecture}にある「${camera.title}」の現在の様子を確認できます。`}</p>
     </section>
-
-    <section style="margin-top: 32px; padding: 16px; border: 1px solid #ddd; border-radius: 8px;">
-      <h3>お出かけ・現地の準備</h3>
-      <ul>
-        <li><a href="#">{camera.prefecture}・周辺の宿泊施設を探す（楽天トラベル）</a></li>
-        <li><a href="#">雪道・ドライブの必須アイテムを見る（Amazon）</a></li>
-      </ul>
-    </section>
+    <AdSlot slotId="detail-bottom" format="auto" />
   </main>
+  <footer style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 0.85rem; color: #64748b;">
+    <p style="margin: 0 0 8px;">背景地図：国土地理院タイル</p>
+    <a href="/">トップページ</a> ｜ <a href="/privacy">プライバシーポリシー・運営者情報</a>
+  </footer>
 </body>
 </html>
