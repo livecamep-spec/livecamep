@@ -31,10 +31,10 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
     gtag("js", new Date());
     gtag("config", "G-SV8T9H2K9P");
   </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
 </head>
 <body style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px 16px; line-height: 1.7; color: #1e293b; background: #f8fafc;">
-  <header style="margin-bottom: 16px;"><a href="/" style="color: #0284c7; text-decoration: none; font-weight: 600;">← ライブカメップ（全体地図）に戻る</a></header>
+  <header style="margin-bottom: 16px;"><a href="/" style="color: #088f8b; text-decoration: none; font-weight: 600;">← ライブカメップ（全体地図）に戻る</a></header>
   <main style="background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
     <p style="margin: 0 0 6px; font-size: 0.9rem; color: #64748b; font-weight: 600;">{camera.prefecture} / {genreName}</p>
     <h1 style="margin: 0 0 16px; font-size: 1.5rem; color: #0f172a;">{camera.title}</h1>
@@ -43,22 +43,22 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
         <iframe src={`https://www.youtube.com/embed/${camera.youtube_id}?rel=0`} title={camera.title} style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
       </div>
     ) : (
-      <div style="padding: 32px 20px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; border-radius: 10px; margin: 16px 0; text-align: center; box-shadow: 0 4px 12px rgba(15,23,42,0.15);">
-        <div style="display: inline-block; background: rgba(56,189,248,0.2); color: #7dd3fc; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">📡 公式サイト配信スポット</div>
+      <div style="padding: 32px 20px; background: linear-gradient(135deg, #065f5b 0%, #0abab5 100%); color: #fff; border-radius: 10px; margin: 16px 0; text-align: center; box-shadow: 0 4px 12px rgba(15,23,42,0.15);">
+        <div style="display: inline-block; background: rgba(255,255,255,0.22); color: #ffffff; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">📡 公式サイト配信スポット</div>
         <p style="margin: 0 0 8px; font-size: 1.05rem; font-weight: 700;">{camera.title}の最新映像・現地の様子</p>
         <p style="margin: 0 0 18px; font-size: 0.85rem; color: #cbd5e1;">このスポットは公式ライブカメラページにてリアルタイム映像または最新の定点画像が公開されています。</p>
         {camera.official_url && (
-          <a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background: #0284c7; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(0,0,0,0.25);">公式ライブ映像を今すぐ見る ↗</a>
+          <a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background: #088f8b; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(0,0,0,0.25);">公式ライブ映像を今すぐ見る ↗</a>
         )}
       </div>
     )}
     <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0;">
-      {camera.official_url && (<a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 20px; background: #0284c7; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">公式ライブカメラページを開く ↗</a>)}
+      {camera.official_url && (<a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 20px; background: #088f8b; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">公式ライブカメラページを開く ↗</a>)}
       {camera.affiliate_url && (<a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 12px 20px; background: #ea580c; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">{camera.affiliate_label || '周辺の宿・体験を予約する →'}</a>)}
     </div>
     {camera.genre === "ski" && (
-      <div style="margin: 18px 0; padding: 16px 18px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px;">
-        <div style="font-weight: 700; color: #0369a1; font-size: 0.95rem; margin-bottom: 6px;">⛷️ スキー場・ゲレンデ利用時のチェックポイント</div>
+      <div style="margin: 18px 0; padding: 16px 18px; background: #e6f7f6; border: 1px solid #99e2df; border-radius: 8px;">
+        <div style="font-weight: 700; color: #06736f; font-size: 0.95rem; margin-bottom: 6px;">⛷️ スキー場・ゲレンデ利用時のチェックポイント</div>
         <ul style="margin: 0; padding-left: 20px; font-size: 0.88rem; color: #334155; line-height: 1.65;">
           <li><strong>積雪・雪質・視界：</strong>山頂と山麓で天候が大きく変わるため、リフト運行状況とあわせて最新映像をご確認ください。</li>
           <li><strong>周辺道路の路面状況：</strong>早朝・夜間は凍結やチェーン規制が発生しやすいため、出発前に交通情報と宿のアクセスを確認するのが安心です。</li>
@@ -67,7 +67,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
     )}
     <AdSlot slotId="detail-top" format="auto" />
     <section style="margin-top: 24px;">
-      <h2 style="font-size: 1.15rem; border-left: 4px solid #ea580c; padding-left: 10px;">{camera.title}の見どころ・確認ポイント</h2>
+      <h2 style="font-size: 1.15rem; border-left: 4px solid #0abab5; padding-left: 10px;">{camera.title}の見どころ・確認ポイント</h2>
       <p>{camera.description || `${camera.prefecture}にある「${camera.title}」の現在の様子を確認できます。`}</p>
     </section>
     <AdSlot slotId="detail-bottom" format="auto" />

@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- 背景を透過にして、ピンマークと白丸カメラのみをクリアに描画 -->
-  <path d="M64 4C39.1 4 19 24.1 19 49c0 30.5 45 75 45 75s45-44.5 45-75C109 24.1 88.9 4 64 4z" fill="#ff5500"/>
+  <path d="M64 4C39.1 4 19 24.1 19 49c0 30.5 45 75 45 75s45-44.5 45-75C109 24.1 88.9 4 64 4z" fill="#0abab5"/>
   <circle cx="64" cy="49" r="25" fill="#ffffff"/>
-  <rect x="49" y="42" width="23" height="14" rx="2" fill="#ff5500"/>
-  <path d="M73 44l7-3v16l-7-3z" fill="#ff5500"/>
+  <rect x="49" y="42" width="23" height="14" rx="2" fill="#0abab5"/>
+  <path d="M73 44l7-3v16l-7-3z" fill="#0abab5"/>
   <text x="60.5" y="52" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="7.8px" fill="#ffffff" text-anchor="middle" letter-spacing="0.2">LIVE</text>
 </svg>
