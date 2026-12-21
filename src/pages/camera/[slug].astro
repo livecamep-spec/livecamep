@@ -23,6 +23,14 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
   <meta name="description" content={pageDescription} />
   <link rel="canonical" href={canonicalURL} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SV8T9H2K9P"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-SV8T9H2K9P");
+  </script>
 </head>
 <body style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px 16px; line-height: 1.7; color: #1e293b; background: #f8fafc;">
   <header style="margin-bottom: 16px;"><a href="/" style="color: #0284c7; text-decoration: none; font-weight: 600;">← ライブカメップ（全体地図）に戻る</a></header>
