@@ -47,7 +47,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
             allowfullscreen
           ></iframe>
         </div>
-      ) : camera.official_url && camera.official_url.includes("fujimipanorama.com/snow/livecamera") ? (
+      ) : camera.official_url && ["https://www.princehotels.co.jp/ski/naeba/winter/","https://www.shigakogen-ski.or.jp/","https://www.zao-ski.or.jp/","https://www.grand-hirafu.jp/","https://nozawaski.com/","https://www.princehotels.co.jp/ski/manza/livecamera/","https://k-hotaka.jp/ogna/camera/","https://norn.co.jp/livecamera/index.html","https://www.town.ichinomiya.chiba.jp/","https://www.izu-shirahama.jp/","https://www.chatan.or.jp/","https://kouan-motosuko.com/","https://www.kamikochi.or.jp/","https://www.tanigawadake-rw.com/","https://www.aso-denku.jp/","https://railway.jr-central.co.jp/","https://www.westjr.co.jp/","http://202.174.60.121/viewer/live/index.html?lang=ja","https://www.fujimipanorama.com/snow/livecamera/","https://okutone.jp/#gelande","https://www.minakami-ski.jp/information/"].includes(camera.official_url) ? (
         <div class="custom-live-embed">
           <div class="video-wrapper" style="height: 520px; padding-bottom: 0;">
             <iframe
