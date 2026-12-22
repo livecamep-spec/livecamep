@@ -193,7 +193,7 @@ const pageDescription = 'スキー場の積雪、釣り・海の波情報、キ�
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     // 国土地理院の淡色地図タイル（とまり木と同じ見やすい白ベース地図）
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
       attribution: '&copy; 国土地理院 | Leaflet',
       maxZoom: 18
     }).addTo(map);
