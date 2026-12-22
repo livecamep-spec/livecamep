@@ -39,10 +39,31 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
     <p style="margin: 0 0 6px; font-size: 0.9rem; color: #64748b; font-weight: 600;">{camera.prefecture} / {genreName}</p>
     <h1 style="margin: 0 0 16px; font-size: 1.5rem; color: #0f172a;">{camera.title}</h1>
     {camera.youtube_id ? (
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 16px 0; border-radius: 8px; background: #000;">
-        <iframe src={`https://www.youtube.com/embed/${camera.youtube_id}?rel=0`} title={camera.title} style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
-      </div>
-    ) : (
+        <div class="video-wrapper">
+          <iframe
+            src={`https://www.youtube.com/embed/${camera.youtube_id}?autoplay=0&rel=0`}
+            title={camera.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      ) : camera.official_url && camera.official_url.includes("fujimipanorama.com/snow/livecamera") ? (
+        <div class="custom-live-embed">
+          <div class="video-wrapper" style="height: 520px; padding-bottom: 0;">
+            <iframe
+              src={camera.official_url}
+              title={camera.title}
+              loading="lazy"
+              style="width: 100%; height: 100%; border: 0;"
+            ></iframe>
+          </div>
+          <div style="margin-top: 10px; text-align: right;">
+            <a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="color: #088f8b; font-size: 0.9rem; font-weight: 700; text-decoration: none;">
+              公式サイトで大きく表示する ↗
+            </a>
+          </div>
+        </div>
+      ) : (
       <div style="padding: 32px 20px; background: linear-gradient(135deg, #065f5b 0%, #0abab5 100%); color: #fff; border-radius: 10px; margin: 16px 0; text-align: center; box-shadow: 0 4px 12px rgba(15,23,42,0.15);">
         <div style="display: inline-block; background: rgba(255,255,255,0.22); color: #ffffff; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">📡 公式サイト配信スポット</div>
         <p style="margin: 0 0 8px; font-size: 1.05rem; font-weight: 700;">{camera.title}の最新映像・現地の様子</p>
