@@ -1,12 +1,15 @@
 ---
 import { getAllCameras, type CameraItem } from '../../lib/cameras';
 import AdSlot from '../../components/AdSlot.astro';
+import newsData from '../../data/news.json';
 export async function getStaticPaths() {
   const cameras = await getAllCameras();
   return cameras.map((camera) => ({ params: { slug: camera.slug }, props: { camera } }));
 }
 interface Props { camera: CameraItem; }
 const { camera } = Astro.props;
+const spotNews = (newsData.spots || {})[camera.slug] || [];
+const updatedDateStr = newsData.updatedAt ? new Date(new Date(newsData.updatedAt).getTime() + 9 * 3600000).toISOString().slice(0, 10).replace(/-/g, "/") : "";
 const genreLabels: Record<string, string> = { ski: 'スキー・雪山', fishing_sea: '海・釣り場', camp: 'キャンプ・自然', train: '鉄道', scenic: '絶景・観光' };
 const genreName = genreLabels[camera.genre] || camera.genre;
 const pageTitle = `【ライブカメラ】${camera.title}の現在の様子・混雑状況｜ライブカメップ`;
@@ -91,6 +94,26 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
       <h2 style="font-size: 1.15rem; border-left: 4px solid #0abab5; padding-left: 10px;">{camera.title}の見どころ・確認ポイント</h2>
       <p>{camera.description || `${camera.prefecture}にある「${camera.title}」の現在の様子を確認できます。`}</p>
     </section>
+    
+    {spotNews.length > 0 && (
+      <section style="margin-top: 28px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <h2 style="font-size: 1.15rem; border-left: 4px solid #0abab5; padding-left: 10px; margin: 0;">📰 {camera.title}の最新ニュース</h2>
+          {updatedDateStr && <span style="font-size: 0.78rem; color: #64748b;">最終更新: {updatedDateStr} 朝10:00</span>}
+        </div>
+        <ul style="list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px;">
+          {spotNews.map((article: any) => (
+            <li style="padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+              <a href={article.url} target="_blank" rel="noopener noreferrer" style="color: #0f172a; font-weight: 700; font-size: 0.92rem; text-decoration: none; display: block; line-height: 1.45;">{article.title} ↗</a>
+              <div style="margin-top: 4px; font-size: 0.78rem; color: #64748b; display: flex; gap: 10px;">
+                {article.date && <span>📅 {article.date}</span>}
+                {article.source && <span>📰 {article.source}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <AdSlot slotId="detail-bottom" format="auto" />
   </main>
   <footer style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 0.85rem; color: #64748b;">
