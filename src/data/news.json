@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:07:17.294Z",
+  "updatedAt": "2026-12-25T04:20:46.346Z",
   "spots": {
     "niseko-grand-hirafu": [
       {
@@ -223,16 +223,16 @@
         "date": "2026/10/21"
       },
       {
-        "title": "富良野スキー場 待望の初滑り 今季の営業スタート",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMSlozRXhqNHZUT1QyckxqQTl4bEhsNlhJeS1mZWZJLXA5OGJQb2hGbk1XWldVV19jWFlWOHRLOENOU1JDTGNXYkVoWllOQjhadWZ0VUJFUTdSZw?oc=5",
-        "source": "北海道新聞デジタル",
-        "date": "2026/11/28"
-      },
-      {
         "title": "富良野が“第2のニセコ”に？ 相次いで新たなホテルが…ターゲットはインバウンドの長期宿泊…全室キッチンや洗濯乾燥機つきのヴィラ スキー後の楽しみ“アプレスキー”を売りにしたホテルも〈北海道〉",
         "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE85UWNvQTl0UHhNSmtZM3I0Q2V2VXZ1eEppd2NLb0J5RnBBb1g0amJiYUtGSlo5ai01b1Z4N2x3WTI1RzMzUGJQVzJPRUpHeWJ6dHBhU3BlWXU1UzZDRHB0eWFfOHdJYlFYOXhLOXl6dmwyaDFHMzI3enF0TjVFLTQ?oc=5",
         "source": "Yahoo!ニュース",
         "date": "2026/12/12"
+      },
+      {
+        "title": "富良野スキー場 待望の初滑り 今季の営業スタート",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMSlozRXhqNHZUT1QyckxqQTl4bEhsNlhJeS1mZWZJLXA5OGJQb2hGbk1XWldVV19jWFlWOHRLOENOU1JDTGNXYkVoWllOQjhadWZ0VUJFUTdSZw?oc=5",
+        "source": "北海道新聞デジタル",
+        "date": "2026/11/28"
       }
     ],
     "hoshino-tomamu-ski": [
@@ -575,6 +575,12 @@
     ],
     "nekoma-mountain-ski": [
       {
+        "title": "星野リゾート ネコマ マウンテン「新春・ネコマ福袋」｜干支の未グッズと手ぶら滑走の2種類",
+        "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1lRDVDcy14T3R5MkZfbV85bGVNcG1tYVZld3BZc04weWpTWVYtSmNqX090U0hIQXp0Q1otbFpuazVpRFBkT1E?oc=5",
+        "source": "Dtimes",
+        "date": "2026/12/25"
+      },
+      {
         "title": "星野リゾート新施設「BunkLodge NEKOMA by 星野リゾート」が2027年1月12日に誕生！滑り重視のグループ旅にぴったりのスノーリゾートホテル",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBMZG5oYjFzWXc1UkNLekI3cFlSZ3pxSkZrT1FNTmxiUjVnX0lzcjZxRWUxRWQ4N1JxZm9IMlB4alg0UEREWk9nZ0d3NTRFSDZHMHdsUTFR0gFbQVVfeXFMUHctVy1OdTV5RXpGdlZpbHdFWm1mUHJyaFBsTzQtTzJxUmhUbUZmUE5SaHNjakg5bTNGYlhYdUxFcHRPM3c2X0RSNjg0dl9PS0d4TXlwS2dDZm9fRQ?oc=5",
         "source": "ウォーカープラス",
@@ -591,12 +597,6 @@
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE43NmZFRUxVdG43d3RhdWdwWXkzeDlUV0NnUERkLVdqS3pBc2lUaGtMU0toWFVYRDdfV2J0NzFwMjFaRzVXQ013ekZTQTkxZkU?oc=5",
         "source": "福島民報デジタル",
         "date": "2026/11/28"
-      },
-      {
-        "title": "星野リゾート「BunkLodge NEKOMA」27年1月開業 滑り重視の新ホテル誕生",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE44Z1ZLd2NMeFNQREhlaDh5NEplMUhiTHkxV1U3dlNfTUZMcHlWZ2xqcU94VFo0NW5QZWc3cktiSGRPTUZSTlNiNnQyRlptR0ZPb2ViblV5Q05fTUZzSUNXUFY2S05uLUU?oc=5",
-        "source": "山陽新聞",
-        "date": "2026/12/20"
       }
     ],
     "grandeco-snow-resort": [
@@ -679,6 +679,12 @@
     ],
     "hunter-mountain-shiobara": [
       {
+        "title": "ハンターマウンテン塩原が40周年記念企画をフライングスタート！謎の黄色い人物の正体は？",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOY0dHWDF0X0FrNllvQUkwZDFuUDBJNU1mbGRqRHMzWWhvYkE2VDBSX3RfcndXVktiZmZwY1duaS1BRTV0ekZpREdOTXk4Nlk0Z2lFTnBUcTVVelJ1TGdZa0x1YnhFdEs2Z3k3c2lORTdPYmRIeXlDdHF0TTFFSENWbQ?oc=5",
+        "source": "DMKsnowboard",
+        "date": "2026/12/25"
+      },
+      {
         "title": "【ハンターマウンテン塩原】 2026 - 2027 ウィンターシーズン 初滑りコースを拡充し 11 月 28 日（土）OPEN！",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBRNEF2bU5GQ3kwRGRaWlZrV0JTTWxtTTJVV25PcDFpU0Q3akJtY0tycmpfR2RUTV9GR2hFMENxTHZiUDNqNGJRckhXc1dZbHh5cGYzdWNoOXRETmg1VnZ5Y3VzMkh4WXc5NWRN?oc=5",
         "source": "PR TIMES",
@@ -695,12 +701,6 @@
         "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9TdURXSllXMXVXR1V6NlFXNGZKWUdfa3BGVHltek5SRXpwcDllZVBic3JLRDdJU19HcGdYNVRlX0VZQjVSeER5RkY2MnoyMTdnNjE3cmZyeXpiUVliTGtJUm1vLUtuU0xrTmwzcFNOQWtTcG1POEgyWXZOeUppaHM?oc=5",
         "source": "Yahoo!ニュース",
         "date": "2026/12/17"
-      },
-      {
-        "title": "栃木県那須塩原市のスキー場「ハンターマウンテン」が今季オープン 思い思いに初滑り",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FTXh3RUlDSGNpcmszRjFpWHBOSDFGc0FoWEVOajJyR184QjVrcDRLb082RnBEOUxnX0hiY3ViMkNJYVk2YWVBdnNuQlI2cGFw?oc=5",
-        "source": "きたかんナビ",
-        "date": "2026/12/01"
       }
     ],
     "edelweiss-ski": [
@@ -789,16 +789,16 @@
         "date": "2026/12/21"
       },
       {
-        "title": "【万座温泉スキー場】3シーズンぶりの完全復活！全面滑走可能なゲレンデが帰ってくる",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9sYjFMR0NHQkRqSjA4aWI5R0tlZFpkWXF1YnJreG9NZm9oeEYwZmZCV1RyTkhvbUNIZ1ZlZkRNSEdUTWxvN0phTExOeVZ4ZG5GbksydnUzRkdWaEFvUGp3c0xrV3EzakJJS09r?oc=5",
-        "source": "PR TIMES",
-        "date": "2026/12/02"
-      },
-      {
         "title": "サンタが群馬･草津温泉スキー場に登場 雪原で触れ合い、子どもらに笑顔 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報",
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZWnE2RTZ3bUhSMXFvZ0kxTWMwWFZZeURNSVJrVElmSUhiOW1ETURXVi0xM0E4SHhTV09UN3J0Ri1URk1nckV5MG5aMDdQcE1oaFpsRDB5WlJSZw?oc=5",
         "source": "上毛新聞電子版",
         "date": "2026/12/25"
+      },
+      {
+        "title": "【万座温泉スキー場】3シーズンぶりの完全復活！全面滑走可能なゲレンデが帰ってくる",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9sYjFMR0NHQkRqSjA4aWI5R0tlZFpkWXF1YnJreG9NZm9oeEYwZmZCV1RyTkhvbUNIZ1ZlZkRNSEdUTWxvN0phTExOeVZ4ZG5GbksydnUzRkdWaEFvUGp3c0xrV3EzakJJS09r?oc=5",
+        "source": "PR TIMES",
+        "date": "2026/12/02"
       },
       {
         "title": "万座温泉スキー場 3季ぶり完全復活 リフトの銅線ケーブル盗まれ営業縮小（テレビ朝日系（ANN））",
@@ -945,15 +945,15 @@
         "date": "2026/12/25"
       },
       {
-        "title": "【首都圏から最短90分】ノルンみなかみスキー場、26-27シーズンはリフト1日券の価格据え置き＆平日＆ナイターの駐車料金無料！「ナイトスキー＆スノボ」や充実のグルメ・アクセスで冬の感動体験を提供 (2026年12月25日掲載)",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KcUNwT0JOOWFsUzBSWjcyVUE0SFVGazJyckN0dlFIV2ZybkVEUjJkcFI1NTBkclQxWkxGTHdIdy1pYUREWjZGYzZMVkRDM2xsUFRubnVJRjd0Mlk4NmVUZFhB?oc=5",
-        "source": "ライブドアニュース",
-        "date": "2026/12/25"
-      },
-      {
         "title": "ノルンみなかみスキー場、2026-2027シーズンの営業開始",
         "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9xTVJhVnVPOVljWXFYOGt6VDR3TXE0NFRpZUl5WW5QRmpYc29xRnRpVWx5OEpUX2Q4aUowY3VqLTlPeWs0MUxj?oc=5",
         "source": "Dellows News",
+        "date": "2026/12/25"
+      },
+      {
+        "title": "【首都圏から最短90分】ノルンみなかみスキー場、26-27シーズンはリフト1日券の価格据え置き＆平日＆ナイターの駐車料金無料！「ナイトスキー＆スノボ」や充実のグルメ・アクセスで冬の感動体験を提供 (2026年12月25日掲載)",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KcUNwT0JOOWFsUzBSWjcyVUE0SFVGazJyckN0dlFIV2ZybkVEUjJkcFI1NTBkclQxWkxGTHdIdy1pYUREWjZGYzZMVkRDM2xsUFRubnVJRjd0Mlk4NmVUZFhB?oc=5",
+        "source": "ライブドアニュース",
         "date": "2026/12/25"
       },
       {
@@ -1639,7 +1639,32 @@
         "date": "2026/11/12"
       }
     ],
-    "sugadaira-snow-resort": [],
+    "sugadaira-snow-resort": [
+      {
+        "title": "世界で活躍するプロスノーボーダー・岩渕麗楽選手と一緒に滑れるイベントも",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE81NzlJWUZzcDFfTVRfQ0g5Tm96VzQ0OTJKTlcybmF5LXNzZmFkQmV2M1lIRHVJQWdlM3BidHZWZ0dkYWZRc2s0bi04c19jOWx1VGF5OE15cjhnS2JEa0ZlbUJEVDhic2sxN0xj?oc=5",
+        "source": "PR TIMES",
+        "date": "2026/12/18"
+      },
+      {
+        "title": "菅平高原スノーリゾートのリポート詳細",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWVdULUhvUEg4eGtLd3lKLWlqdFY2UUtUdXk2UF9TRDhSVEtBQmJWNndqeTltX3ZhSjFkbWVvZjhJWFgwUDJsV1YyTVhRc0RuR3pGNkozUkFMdlJsOXMtQmFNeUZwRE0wdk9qWktDRlA1bE5zY2JKcGJrT25TMTVoR29GSm53TUtkdWk4ZGhFR0I?oc=5",
+        "source": "ウェザーニュース",
+        "date": "2026/02/12"
+      },
+      {
+        "title": "2026GP隊セッション『菅平高原スキー場』 ＃菅平オフ2026",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE51OXMzZWI1X1JEYlNFUnI2T2JGaFVCNVJtVkhTYlBPdnkzTTg3cjdULVRXRUpYdjJNMDlkbVNob0VFdHRKSjE2RHVXV25WbGZVYlRYWHhkaWpfWUZZ?oc=5",
+        "source": "YouTube",
+        "date": "2026/03/29"
+      },
+      {
+        "title": "ポケモンのシーズンパスで15スキー場が滑り放題！2026-27NSDキッズプログラム募集開始",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE44NnJhTWNTYllmNW56cFc4aExndy15aFRnT3Q0ZW9zVnNCN2lrYXhRV1NKNWE4djItM1NiQmtMY09rSnpHcnplNDBuME5FLUszV1E?oc=5",
+        "source": "いこーよニュース",
+        "date": "2026/08/06"
+      }
+    ],
     "kurumayama-kogen-ski": [
       {
         "title": "車山高原SKYPARKスキー場、12月23日（水）に今季の営業を開始 キッズパーク「アドベンチャーランド」も同日開園",
@@ -1816,10 +1841,10 @@
         "date": "2022/01/13"
       },
       {
-        "title": "志賀高原 焼額山のスキー場・天気積雪情報",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1KUGRDRjZkRFViYjRKYVRQN0RxQjhSSXF2Um1HWm5VX1BpajR5dk12YTdGN05hd0RIVHpBV2lCRExpS0pPMGNhZ1gtb0p4VUUyc0F0SGlCX1VXZEdzUWc?oc=5",
+        "title": "志賀高原 横手山・渋峠のスキー場・天気積雪情報【コース画像】",
+        "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8zbGc5SENEQ1VQTU5heXpTbG5LMnZ2b1gxZUN1QTBKblVXX3hZOTUyNlFpWmF2UzI0STh0d2d1VDJ4U0t5alFCX3BOejZmTkRIdEF0aTZYVFhRb1o5dEwxd3dQbw?oc=5",
         "source": "tenki.jp",
-        "date": "2016/11/21"
+        "date": "2016/11/16"
       }
     ],
     "ryuoo-ski-park": [
@@ -1980,6 +2005,12 @@
     ],
     "hakuba-iwatake-ski": [
       {
+        "title": "イタリアンアルプス生まれのフェッラーリと楽しむ、白馬岩岳でのイタリア流アフタースキー 「Ferrari Apres-Ski at Hakuba Iwatake」を1月16日より期間限定開催",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE94dl9vVC1yek5lM0x5N2pLZmJ4US1LZG1EX01iR3l6TVZLOXZ0T0gxRU1PaURabW0xUDdONktkdWU4RTNlaU1DRHQzRnVwQlgtQ1RUS2J5dVlBdlQ3ZWczNUN0MklFUjNSRlhEVGpnR2IwZw?oc=5",
+        "source": "Infoseek",
+        "date": "2026/12/25"
+      },
+      {
         "title": "白馬岩岳マウンテンリゾート、2026-2027ウィンターシーズン券を9月1日（火）より早割特別料金で販売開始",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9tWmg1RkIxTUFORk80cXZFRlZhak9VQjRCTTg0NjUzZGFBU0ltV3V2OHllZkJXVzgtTDRkaWpYR3BIczhyalp3M2JtYnliVjFDY21MSlF3MFhRcU9UMFBrejd4cjg3UERqNml3?oc=5",
         "source": "PR TIMES",
@@ -1995,12 +2026,6 @@
         "title": "白馬岩岳マウンテンリゾートに「スノーモービルツアー」が初登場12月18日より2026-2027ウィンターシーズン営業を開始！",
         "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9XXzlrLUVOQW8xSTlwZHdLRGFCMFdYZnlYYlVJU0xKUnBRakx0aEp4djk5cUpuX2c5QkZmNUN6QjlyVDFOUF9JR3VJQVh2MUZ4QjItc1F2dGRjVWc?oc=5",
         "source": "朝日新聞",
-        "date": "2026/12/08"
-      },
-      {
-        "title": "白馬岩岳マウンテンリゾート（白馬岩岳スノーフィールド）とDogLife Travel、冬のペットツーリズム創出へ共同実証",
-        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ZZ3B2cVQ5aUY0Y0xZdUdJSGxiMXhaazNoY1FDdkFvVGtfMWRHa01HZ1lWZUM2b1NIZGlTbUhlRVVFeWJTcGNWR2Nrd0dPZWhYc0EwQ1hkOUo?oc=5",
-        "source": "CLASSY.[クラッシィ]",
         "date": "2026/12/08"
       }
     ],
@@ -2168,16 +2193,16 @@
         "date": "2026/12/06"
       },
       {
-        "title": "暖冬＆多雨で天然雪が…スキー場に「恵みの雪を」 郡上市・高鷲観光協会が神事",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XUTc0dnd0azhyTGNQYjVBQXJYVWpXeV9RaVpNVHBGSlFlNzFkSi1sNXh2M2dzb1VKTEN5dHpnSWZ2WkhoMDVPN0dZX19ib1FPTTg0dC1n?oc=5",
-        "source": "岐阜新聞デジタル",
-        "date": "2026/12/22"
-      },
-      {
         "title": "【2026-2027冬】タカスマウンテンズスキーきっぷを発売します！",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JSzZEekhiZi1mNkh4ZDJpZFZ1M29CS3FFSTZCWlF4OC1GSVkwa2E4RWVSX193TVFSdDNyYlFnNXZaSGdKVGRqeTNPVk1VWTlvZ3RkVTRxRDF4NUhkZUE?oc=5",
         "source": "岐阜バス",
         "date": "2026/11/19"
+      },
+      {
+        "title": "暖冬＆多雨で天然雪が…スキー場に「恵みの雪を」 郡上市・高鷲観光協会が神事",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XUTc0dnd0azhyTGNQYjVBQXJYVWpXeV9RaVpNVHBGSlFlNzFkSi1sNXh2M2dzb1VKTEN5dHpnSWZ2WkhoMDVPN0dZX19ib1FPTTg0dC1n?oc=5",
+        "source": "岐阜新聞デジタル",
+        "date": "2026/12/22"
       },
       {
         "title": "雪でスキー場オープン延期 早すぎてゲレンデ整備できず １週間停電続き…飲食店では悲鳴 食材廃棄で15万円以上の損害 岐阜・郡上市",
@@ -2200,16 +2225,16 @@
         "date": "2026/12/18"
       },
       {
-        "title": "家族旅行にもぴったり！国内屈指のスノーリゾート・岐阜県郡上エリアで良質なパウダースノーを体感",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA5SzZISFJfN0dlYWY3ejU2SWgzUVBTdjlWNHZlYnFONDNjckFNb0xubkQ3UDBfc2g5dlF3TVduSU5QNlJkZ0RjOHV1NDhmZEpVWG16aDBB?oc=5",
-        "source": "ウォーカープラス",
-        "date": "2026/12/25"
-      },
-      {
         "title": "高温続き…１週間遅らせ本格営業開始 岐阜・郡上市のスキー場",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4yMjJKMlF6M1hDbFREVk1ZdTFiTlg0VWk0cUJNNVdMdTF0cHdYMFppaDFNTTFBcENhT21qanRmaEtZRVd2R1pZM2JtQnBHdnl1dlprOTNn?oc=5",
         "source": "岐阜新聞デジタル",
         "date": "2026/12/19"
+      },
+      {
+        "title": "家族旅行にもぴったり！国内屈指のスノーリゾート・岐阜県郡上エリアで良質なパウダースノーを体感",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA5SzZISFJfN0dlYWY3ejU2SWgzUVBTdjlWNHZlYnFONDNjckFNb0xubkQ3UDBfc2g5dlF3TVduSU5QNlJkZ0RjOHV1NDhmZEpVWG16aDBB?oc=5",
+        "source": "ウォーカープラス",
+        "date": "2026/12/25"
       }
     ],
     "hirugano-kogen-ski": [
@@ -2266,16 +2291,16 @@
     ],
     "snowtown-yeti": [
       {
-        "title": "【スノーパーク イエティ 2026-2027シーズン】28年連続！10/23(金)、今年も日本一早くゲレンデオープン！",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1qcWVxSXZwa2ZVOHhKLS1OV0VRc2NFOXUwa29FVXF5Yk9rUThrYlIzemxYWEg0NHh4M1Q1dDhZRDZNNDJRQmU4QkJBVEs0ck9NZFFHRHg2RmR0dFhkVmxDZE9Fb0pHR1lFcmhR?oc=5",
-        "source": "PR TIMES",
-        "date": "2026/10/08"
-      },
-      {
         "title": "28年連続の日本最速オープンを達成！ 「スノーパーク イエティ」で初滑りを(季節・暮らしの話題 2026年10月23日)",
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4eWsxMzR3MDlNRUNheGpyN0E1NmJZbjlTZU9ORDUzUGZuRUpsLTJhTUFiYWp2MTBsd2FmNzExQktiTkZPNDRRclF2QVlLTHRYQlQ4NVFkRDZJWWlzb0JNSWgtSDl4UHY5SE9EeWFCRWZxTUo0bkE?oc=5",
         "source": "tenki.jp",
         "date": "2026/10/23"
+      },
+      {
+        "title": "【スノーパーク イエティ 2026-2027シーズン】28年連続！10/23(金)、今年も日本一早くゲレンデオープン！",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1qcWVxSXZwa2ZVOHhKLS1OV0VRc2NFOXUwa29FVXF5Yk9rUThrYlIzemxYWEg0NHh4M1Q1dDhZRDZNNDJRQmU4QkJBVEs0ck9NZFFHRHg2RmR0dFhkVmxDZE9Fb0pHR1lFcmhR?oc=5",
+        "source": "PR TIMES",
+        "date": "2026/10/08"
       },
       {
         "title": "スノーパーク イエティ 2026-2027シーズン｜28年連続！屋外スキー場として日本一早くオープン",
@@ -2284,10 +2309,10 @@
         "date": "2026/10/23"
       },
       {
-        "title": "スノーパーク イエティ",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBNOFZiMFl5bUhvbDIxYVdXdjRJMFM3VEcxS0dMUFEwX0xnLUJwNXppV2xfRmlaM2NJVHYzOUdXX3JmQUVGNzY3Y2hUNkFWb0E?oc=5",
-        "source": "ウェザーニュース",
-        "date": "2023/11/24"
+        "title": "仮装なら入場滑走料が無料！ 28年連続日本一早いゲレンデ、富士山のイエティが開幕",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1OMTFaXzJzWmtDVm9lMUdRTmplekh4STU3X0N1OVBSOGg5dFA5WFJ1bkx5bkxHa0FINEVERmd5U3dSZ2ozd2J1LWxMcDFLaS1HRGc?oc=5",
+        "source": "いこーよニュース",
+        "date": "2026/10/08"
       }
     ],
     "skijam-katsuyama": [
@@ -2460,30 +2485,30 @@
         "date": "2021/02/08"
       },
       {
-        "title": "北広島町の今日明日の天気",
-        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE02aWxaQmNTZllhUXpYNlhKQktORmI3bmVPSTdJWEpwb1Qta2dEWjRrZjFYRHJwU19yVmhWQkd0bnNBd1NDLV8zZHoyU3FGSm5oOXpXdA?oc=5",
-        "source": "tenki.jp",
-        "date": "2017/07/07"
-      },
-      {
         "title": "広島最高峰のスキー場で安全祈願祭「冬らしい冬になる」 昨シーズンは桜と共演・4月中旬まで営業 各地のスキー場オープンはいつ？ 恐羅漢スノーパーク",
         "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBiX1J4V0VPbmR4SDFaNENOZTNiOS1jRGhwMVFTeVFyT04wMGlhRHFiek12YlhIMXVuT3J1Z1BwRG9KdUR4RlhPZGVJNlJoMVpkc1Y4WTk4N1N2RmZmdjNLaA?oc=5",
         "source": "TBS NEWS DIG",
         "date": "2025/12/03"
+      },
+      {
+        "title": "北広島町の今日明日の天気",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE02aWxaQmNTZllhUXpYNlhKQktORmI3bmVPSTdJWEpwb1Qta2dEWjRrZjFYRHJwU19yVmhWQkd0bnNBd1NDLV8zZHoyU3FGSm5oOXpXdA?oc=5",
+        "source": "tenki.jp",
+        "date": "2017/07/07"
       }
     ],
     "kuma-skiland": [
-      {
-        "title": "愛媛・久万高原のスキー場、直行シャトルバスに高知便と松山夜便を新設",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JRUZPZTB5RlNrZmplNm5adDROS082b1NIRm9fRkd6VVdZQUlndEJrRUxFZmw4bWYwX3IzbTRzZXFSU1RMTDVRLXYwV1VZU2o1eGpwRGNuU3hCWWtNS0p5c3BMeGNOeDdJdE1tVg?oc=5",
-        "source": "日本経済新聞",
-        "date": "2026/11/25"
-      },
       {
         "title": "各地20度超え!季節外れの暖かさ 「早く冷え込んでほしい」スキー場は悲鳴 愛媛",
         "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByUW04SlpFam4tbS1iUHNLZWJrZWJSaENpWi14MlF0QTVXbHg1cUdQLXRwOVNBVkVOQXIzbWJwUmVPMk9zNzBCcmpxbkVvV3U5eHZJckswRFo1ME1qblp1SFozNTJrS0E?oc=5",
         "source": "TBS NEWS DIG",
         "date": "2026/12/02"
+      },
+      {
+        "title": "愛媛・久万高原のスキー場、直行シャトルバスに高知便と松山夜便を新設",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JRUZPZTB5RlNrZmplNm5adDROS082b1NIRm9fRkd6VVdZQUlndEJrRUxFZmw4bWYwX3IzbTRzZXFSU1RMTDVRLXYwV1VZU2o1eGpwRGNuU3hCWWtNS0p5c3BMeGNOeDdJdE1tVg?oc=5",
+        "source": "日本経済新聞",
+        "date": "2026/11/25"
       },
       {
         "title": "暖冬の影響で延期に次ぐ延期 久万スキーランドでは…【愛媛】 (eat愛媛朝日テレビ)",
@@ -2503,7 +2528,7 @@
         "title": "「挑戦しよう！初めてのスキー教室」のお知らせ",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBSWEs5RXhVbmh2RGp4TzBfYWRVQ3BGSlY4dWlPdkpUbzlkNUYxRnNVNnU5a2U1RU8zcUtLNlBzeTJsejVfWU8wYXhQODdVN3pja204TmVJQU80eVFo?oc=5",
         "source": "大分県ホームページ トップページ",
-        "date": "1970/01/01"
+        "date": "2026/11/20"
       },
       {
         "title": "九州で唯一 日本最南端のスキー場に「くじゅうスキー場」宮崎県のスキー場が廃止方針で 大分",
