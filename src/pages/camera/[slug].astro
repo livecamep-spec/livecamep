@@ -109,16 +109,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
           </a>
         </div>
       )}
-      {camera.affiliate_url && (
-        <div style="padding: 16px 18px; background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1.5px solid #fb923c; border-radius: 10px;">
-          <div style="font-size: 0.78rem; font-weight: 700; color: #c2410c; margin-bottom: 6px;">
-            🏨 現地に行く予定の方へ｜今週末の空室・お得な宿泊プラン
-          </div>
-          <a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 12px 22px; background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.96rem; box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);">
-            {camera.affiliate_label || '周辺の宿・ホテルの空室を見る（楽天トラベル） →'}
-          </a>
-        </div>
-      )}
+      {camera.affiliate_url && (<div style="width:100%;padding:14px 16px;background:#fff7ed;border:1.5px solid #fb923c;border-radius:10px;"><div style="font-size:0.78rem;font-weight:700;color:#c2410c;margin-bottom:6px;">🏨 今週末の空室・お得な宿泊プランをチェック</div><a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;padding:12px 22px;background:#ea580c;color:#fff;text-decoration:none;border-radius:8px;font-weight:800;">{camera.affiliate_label || '周辺の宿・ホテルを探す（楽天トラベル） →'}</a></div>)}
     </div>
     {camera.genre === "ski" && (
       <div style="margin: 18px 0; padding: 16px 18px; background: #e6f7f6; border: 1px solid #99e2df; border-radius: 8px;">
