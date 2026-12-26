@@ -4,10 +4,17 @@ import AdSlot from '../../components/AdSlot.astro';
 import newsData from '../../data/news.json';
 export async function getStaticPaths() {
   const cameras = await getAllCameras();
-  return cameras.map((camera) => ({ params: { slug: camera.slug }, props: { camera } }));
+  return cameras.map((camera) => {
+    const others = cameras.filter((c) => c.slug !== camera.slug);
+    const samePrefAndGenre = others.filter((c) => c.prefecture === camera.prefecture && c.genre === camera.genre);
+    const samePrefOnly = others.filter((c) => c.prefecture === camera.prefecture && c.genre !== camera.genre);
+    const sameGenreOnly = others.filter((c) => c.prefecture !== camera.prefecture && c.genre === camera.genre);
+    const relatedCameras = [...samePrefAndGenre, ...samePrefOnly, ...sameGenreOnly].slice(0, 6);
+    return { params: { slug: camera.slug }, props: { camera, relatedCameras } };
+  });
 }
-interface Props { camera: CameraItem; }
-const { camera } = Astro.props;
+interface Props { camera: CameraItem; relatedCameras: CameraItem[]; }
+const { camera, relatedCameras } = Astro.props;
 const spotNews = (newsData.spots || {})[camera.slug] || [];
 const updatedDateStr = newsData.updatedAt ? new Date(new Date(newsData.updatedAt).getTime() + 9 * 3600000).toISOString().slice(0, 10).replace(/-/g, "/") : "";
 const genreLabels: Record<string, string> = { ski: 'スキー・雪山', fishing_sea: '海・釣り場', camp: 'キャンプ・自然', train: '鉄道', scenic: '絶景・観光' };
@@ -26,6 +33,15 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
   <meta name="description" content={pageDescription} />
   <link rel="canonical" href={canonicalURL} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "ライブカメップ トップ", "item": "https://livecamep.pages.dev/" },
+      { "@type": "ListItem", "position": 2, "name": genreName, "item": `https://livecamep.pages.dev/?genre=${camera.genre}` },
+      { "@type": "ListItem", "position": 3, "name": camera.title }
+    ]
+  })} />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SV8T9H2K9P"></script>
   <script is:inline>
@@ -37,7 +53,16 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
 </head>
 <body style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px 16px; line-height: 1.7; color: #1e293b; background: #f8fafc;">
-  <header style="margin-bottom: 16px;"><a href="/" style="color: #088f8b; text-decoration: none; font-weight: 600;">← ライブカメップ（全体地図）に戻る</a></header>
+  <header style="margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.88rem;">
+    <nav aria-label="パンくずリスト" style="color: #64748b;">
+      <a href="/" style="color: #088f8b; text-decoration: none; font-weight: 600;">トップ地図</a>
+      <span style="margin: 0 6px;">›</span>
+      <span>{genreName}</span>
+      <span style="margin: 0 6px;">›</span>
+      <span>{camera.prefecture}</span>
+    </nav>
+    <a href="/" style="color: #088f8b; text-decoration: none; font-weight: 700;">← 全体地図に戻る</a>
+  </header>
   <main style="background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
     <p style="margin: 0 0 6px; font-size: 0.9rem; color: #64748b; font-weight: 600;">{camera.prefecture} / {genreName}</p>
     <h1 style="margin: 0 0 16px; font-size: 1.5rem; color: #0f172a;">{camera.title}</h1>
@@ -115,6 +140,24 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
       </section>
     )}
     <AdSlot slotId="detail-bottom" format="auto" />
+    {relatedCameras.length > 0 && (
+      <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #e2e8f0;">
+        <h2 style="font-size: 1.15rem; border-left: 4px solid #0abab5; padding-left: 10px; margin: 0 0 14px;">📍 {camera.prefecture}・周辺エリアの関連ライブカメラ</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;">
+          {relatedCameras.map((rel) => (
+            <a href={`/camera/${rel.slug}/`} style="display: block; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; text-decoration: none; color: #0f172a; transition: border-color 0.15s;">
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 0.75rem; color: #64748b;">
+                {rel.youtube_id && (
+                  <span style="display: inline-block; background: #d90000; color: #fff; font-weight: 800; font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; letter-spacing: 0.03em;">LIVE</span>
+                )}
+                <span>{rel.prefecture} / {genreLabels[rel.genre] || rel.genre}</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.92rem; line-height: 1.4; color: #0f172a;">{rel.title}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </main>
   <footer style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 0.85rem; color: #64748b;">
     <p style="margin: 0 0 8px;">背景地図：国土地理院タイル</p>
