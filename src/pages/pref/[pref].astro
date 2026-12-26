@@ -86,6 +86,17 @@ const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astr
       ))}
     </div>
 
+    
+    <div style="margin: 24px 0; padding: 16px 18px; background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1.5px solid #fb923c; border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+      <div>
+        <div style="font-size: 0.78rem; font-weight: 700; color: #c2410c;">🏨 {prefName}へのお出かけ・旅行計画に</div>
+        <div style="font-weight: 700; font-size: 0.95rem; color: #0f172a;">{prefName}の人気ホテル・温泉宿・スキー場周辺の空室を一括検索</div>
+      </div>
+      <a href={`https://hb.afl.rakuten.co.jp/hgc/g00q0722.2bo11c45.g00q0722.2bo12179/?pc=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fvacant%2FsearchVacant%3Ff_keyword%3D${encodeURIComponent(prefName)}`} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 11px 20px; background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.9rem;">
+        {prefName}の宿を探す（楽天トラベル） →
+      </a>
+    </div>
+
     <section style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
       <h2 style="font-size: 1.05rem; margin: 0 0 12px; color: #0f172a;">🗾 都道府県別のライブカメラ一覧</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">

@@ -101,9 +101,24 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
         )}
       </div>
     )}
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0;">
-      {camera.official_url && (<a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 20px; background: #088f8b; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">公式ライブカメラページを開く ↗</a>)}
-      {camera.affiliate_url && (<a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 12px 20px; background: #088f8b; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;">{camera.affiliate_label || '周辺の宿・体験を予約する →'}</a>)}
+    <div style="margin: 20px 0; display: flex; flex-direction: column; gap: 12px;">
+      {camera.official_url && (
+        <div>
+          <a href={camera.official_url} target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 18px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.9rem;">
+            📡 公式ライブカメラページを開く ↗
+          </a>
+        </div>
+      )}
+      {camera.affiliate_url && (
+        <div style="padding: 16px 18px; background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1.5px solid #fb923c; border-radius: 10px;">
+          <div style="font-size: 0.78rem; font-weight: 700; color: #c2410c; margin-bottom: 6px;">
+            🏨 現地に行く予定の方へ｜今週末の空室・お得な宿泊プラン
+          </div>
+          <a href={camera.affiliate_url} target="_blank" rel="nofollow sponsored noopener" style="display: inline-block; padding: 12px 22px; background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.96rem; box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);">
+            {camera.affiliate_label || '周辺の宿・ホテルの空室を見る（楽天トラベル） →'}
+          </a>
+        </div>
+      )}
     </div>
     {camera.genre === "ski" && (
       <div style="margin: 18px 0; padding: 16px 18px; background: #e6f7f6; border: 1px solid #99e2df; border-radius: 8px;">
