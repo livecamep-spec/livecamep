@@ -1,5 +1,5 @@
 ---
-import { getAllCameras, type CameraItem } from '../../lib/cameras';
+import { getAllCameras, getPrefSlug, type CameraItem } from '../../lib/cameras';
 import AdSlot from '../../components/AdSlot.astro';
 import newsData from '../../data/news.json';
 export async function getStaticPaths() {
@@ -57,9 +57,9 @@ const jsonLd = { "@context": "https://schema.org", "@type": "Place", "name": cam
     <nav aria-label="パンくずリスト" style="color: #64748b;">
       <a href="/" style="color: #088f8b; text-decoration: none; font-weight: 600;">トップ地図</a>
       <span style="margin: 0 6px;">›</span>
-      <span>{genreName}</span>
+      <a href={`/genre/${camera.genre}/`} style="color: #088f8b; text-decoration: none; font-weight: 600;">{genreName}</a>
       <span style="margin: 0 6px;">›</span>
-      <span>{camera.prefecture}</span>
+      <a href={`/pref/${getPrefSlug(camera.prefecture)}/`} style="color: #088f8b; text-decoration: none; font-weight: 600;">{camera.prefecture}</a>
     </nav>
     <a href="/" style="color: #088f8b; text-decoration: none; font-weight: 700;">← 全体地図に戻る</a>
   </header>
