@@ -27,7 +27,6 @@ jobs:
           reader = csv.reader(io.StringIO(csv_text))
 
           broken = []
-          ended_or_not_live = []
           total = 0
 
           for cols in reader:
@@ -47,63 +46,42 @@ jobs:
                   broken.append((slug, pref, title, "(ID空欄)", official_url, "youtube_idが未設定です"))
                   continue
 
-              # 1. YouTube oEmbed で動画の存在・埋め込み可否を確認
+              # YouTube oEmbed API で動画の存在・非公開・削除・埋め込み禁止を判定
               oembed_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={yt_id}&format=json"
               try:
                   with urllib.request.urlopen(oembed_url, timeout=10) as res:
                       if res.status != 200:
                           broken.append((slug, pref, title, yt_id, official_url, f"HTTP {res.status}"))
-                          continue
-              except urllib.error.HTTPError as e:
-                  reason = "削除・非公開 (404)" if e.code == 404 else f"埋め込み不可/停止 ({e.code})"
-                  broken.append((slug, pref, title, yt_id, official_url, reason))
-                  time.sleep(0.2)
-                  continue
-              except Exception as e:
-                  broken.append((slug, pref, title, yt_id, official_url, f"通信エラー: {e}"))
-                  time.sleep(0.2)
-                  continue
-
-              # 2. ライブ配信専用サムネイル(hqdefault_live.jpg)の有無で「現在ライブ中か」を判定
-              live_thumb_url = f"https://i.ytimg.com/vi/{yt_id}/hqdefault_live.jpg"
-              try:
-                  t_req = urllib.request.Request(live_thumb_url, method="HEAD")
-                  with urllib.request.urlopen(t_req, timeout=10) as t_res:
-                      pass
               except urllib.error.HTTPError as e:
                   if e.code == 404:
-                      ended_or_not_live.append((slug, pref, title, yt_id, official_url, "ライブ配信終了（アーカイブまたは通常動画化）"))
-              except Exception:
-                  pass
+                      reason = "動画削除・非公開 (404)"
+                  elif e.code in (401, 403):
+                      reason = f"埋め込み禁止・制限 ({e.code})"
+                  else:
+                      reason = f"HTTPエラー ({e.code})"
+                  broken.append((slug, pref, title, yt_id, official_url, reason))
+              except Exception as e:
+                  broken.append((slug, pref, title, yt_id, official_url, f"通信エラー: {e}"))
 
               time.sleep(0.2)
 
-          print(f"Checked {total} cameras. Broken: {len(broken)}, Ended/NotLive: {len(ended_or_not_live)}")
+          print(f"Checked {total} cameras. Broken: {len(broken)}")
 
           lines = []
-          lines.append(f"全 **{total}** 件のライブカメラを自動チェックしました。\n")
+          lines.append(f"全 **{total}** 件のライブカメラを自動チェックし、**{len(broken)}** 件の再生不可・削除・埋め込みエラーが見つかりました。\n")
 
           if broken:
-              lines.append(f"### ❌ 再生不可・削除・非公開 ({len(broken)}件)")
+              lines.append(f"### ❌ 修正が必要なカメラ ({len(broken)}件)")
               for slug, pref, title, yt_id, official, reason in broken:
                   lines.append(f"- [ ] **[{pref}] {title}** (`{slug}`)")
                   lines.append(f"  - 理由: {reason} / ID: `{yt_id}`")
                   lines.append(f"  - 確認用: [YouTube](https://www.youtube.com/watch?v={yt_id}) | [公式URL]({official}) | [サイトページ](https://livecamep.pages.dev/camera/{slug}/)")
               lines.append("")
 
-          if ended_or_not_live:
-              lines.append(f"### ⚠️ ライブ配信終了・ID変更の可能性 ({len(ended_or_not_live)}件)")
-              for slug, pref, title, yt_id, official, reason in ended_or_not_live:
-                  lines.append(f"- [ ] **[{pref}] {title}** (`{slug}`)")
-                  lines.append(f"  - 状態: {reason} / ID: `{yt_id}`")
-                  lines.append(f"  - 確認用: [YouTube](https://www.youtube.com/watch?v={yt_id}) | [公式URL]({official}) | [サイトページ](https://livecamep.pages.dev/camera/{slug}/)")
-              lines.append("")
-
-          has_issues = "true" if (broken or ended_or_not_live) else "false"
+          has_issues = "true" if broken else "false"
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"has_issues={has_issues}\n")
               out.write(f"broken_count={len(broken)}\n")
-              out.write(f"warn_count={len(ended_or_not_live)}\n")
 
           with open("report.md", "w", encoding="utf-8") as f:
               f.write("\n".join(lines))
@@ -118,10 +96,9 @@ jobs:
             const body = fs.readFileSync('report.md', 'utf8');
             const today = new Date().toISOString().slice(0, 10);
             const brokenCount = '${{ steps.check.outputs.broken_count }}';
-            const warnCount = '${{ steps.check.outputs.warn_count }}';
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `【カメラ監視】配信切れ・変更の可能性（エラー${brokenCount}件 / 要確認${warnCount}件） - ${today}`,
+              title: `【カメラ監視】再生不可・削除エラー（${brokenCount}件） - ${today}`,
               body: body
             });
