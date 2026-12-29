@@ -1,0 +1,52 @@
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Cloudflare Pages deployment
+        if: github.event_name == 'push'
+        run: sleep 180
+
+      - name: Fetch sitemap and submit to IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          python3 - << 'PYEOF'
+          import os, json, urllib.request, xml.etree.ElementTree as ET
+
+          host = "livecamep.pages.dev"
+          key = os.environ["INDEXNOW_KEY"]
+          sitemap_url = f"https://{host}/sitemap-0.xml"
+
+          req = urllib.request.urlopen(sitemap_url)
+          xml_data = req.read()
+          root = ET.fromstring(xml_data)
+          ns = {'ns': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = [loc.text for loc in root.findall('.//ns:loc', ns) if loc.text]
+
+          print(f"Found {len(urls)} URLs.")
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": urls
+          }
+
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(req) as res:
+              print("IndexNow Response Status:", res.status)
+          PYEOF
