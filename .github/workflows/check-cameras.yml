@@ -18,9 +18,22 @@ jobs:
         id: check
         run: |
           python3 - << 'PYEOF'
-          import csv, io, json, os, time, urllib.request, urllib.error
+          import csv, io, json, os, re, time, urllib.request, urllib.error
 
           CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5uXCsQXyL_ggWEnH8xAb7E-kqs0z5WyKmqEKVkHUOXRw-d1CYeiz789rSVNYtTLnYzmvzMZ7K7c8B/pub?output=csv"
+
+          def extract_yt_id(raw: str) -> str:
+              raw = raw.strip()
+              if not raw:
+                  return ""
+              # 11桁のID単体の場合
+              if re.fullmatch(r"[A-Za-z0-9_-]{11}", raw):
+                  return raw
+              # URL形式 (watch?v=, youtu.be/, embed/, live/) から11桁IDを抽出
+              m = re.search(r"(?:v=|youtu\.be/|embed/|live/)([A-Za-z0-9_-]{11})", raw)
+              if m:
+                  return m.group(1)
+              return raw
 
           req = urllib.request.urlopen(CSV_URL)
           csv_text = req.read().decode("utf-8")
@@ -35,21 +48,25 @@ jobs:
               slug = cols[0].strip()
               title = cols[1].strip()
               pref = cols[3].strip() if len(cols) > 3 else ""
-              yt_id = cols[6].strip()
+              raw_yt = cols[6].strip()
               official_url = cols[7].strip() if len(cols) > 7 else ""
 
               if not slug or not title or slug == "slug":
                   continue
 
               total += 1
+              yt_id = extract_yt_id(raw_yt)
+
               if not yt_id:
                   broken.append((slug, pref, title, "(ID空欄)", official_url, "youtube_idが未設定です"))
                   continue
 
               # YouTube oEmbed API で動画の存在・非公開・削除・埋め込み禁止を判定
               oembed_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={yt_id}&format=json"
+              headers = {"User-Agent": "Mozilla/5.0"}
               try:
-                  with urllib.request.urlopen(oembed_url, timeout=10) as res:
+                  o_req = urllib.request.Request(oembed_url, headers=headers)
+                  with urllib.request.urlopen(o_req, timeout=10) as res:
                       if res.status != 200:
                           broken.append((slug, pref, title, yt_id, official_url, f"HTTP {res.status}"))
               except urllib.error.HTTPError as e:
