@@ -57,25 +57,26 @@ jobs:
               except urllib.error.HTTPError as e:
                   reason = "削除・非公開 (404)" if e.code == 404 else f"埋め込み不可/停止 ({e.code})"
                   broken.append((slug, pref, title, yt_id, official_url, reason))
-                  time.sleep(0.3)
+                  time.sleep(0.2)
                   continue
               except Exception as e:
                   broken.append((slug, pref, title, yt_id, official_url, f"通信エラー: {e}"))
-                  time.sleep(0.3)
+                  time.sleep(0.2)
                   continue
 
-              # 2. watchページで現在ライブ配信中か（アーカイブ化・配信終了していないか）を確認
-              watch_url = f"https://www.youtube.com/watch?v={yt_id}"
+              # 2. ライブ配信専用サムネイル(hqdefault_live.jpg)の有無で「現在ライブ中か」を判定
+              live_thumb_url = f"https://i.ytimg.com/vi/{yt_id}/hqdefault_live.jpg"
               try:
-                  w_req = urllib.request.Request(watch_url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "ja"})
-                  with urllib.request.urlopen(w_req, timeout=10) as w_res:
-                      html = w_res.read().decode("utf-8", errors="ignore")
-                      if '"isLive":true' not in html and '"isLiveNow":true' not in html:
-                          ended_or_not_live.append((slug, pref, title, yt_id, official_url, "ライブ配信終了（アーカイブまたは通常動画化）の可能性"))
+                  t_req = urllib.request.Request(live_thumb_url, method="HEAD")
+                  with urllib.request.urlopen(t_req, timeout=10) as t_res:
+                      pass
+              except urllib.error.HTTPError as e:
+                  if e.code == 404:
+                      ended_or_not_live.append((slug, pref, title, yt_id, official_url, "ライブ配信終了（アーカイブまたは通常動画化）"))
               except Exception:
                   pass
 
-              time.sleep(0.3)
+              time.sleep(0.2)
 
           print(f"Checked {total} cameras. Broken: {len(broken)}, Ended/NotLive: {len(ended_or_not_live)}")
 
