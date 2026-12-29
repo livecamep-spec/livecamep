@@ -24,9 +24,15 @@ jobs:
           host = "livecamep.pages.dev"
           key = os.environ["INDEXNOW_KEY"]
           sitemap_url = f"https://{host}/sitemap-0.xml"
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          }
 
-          req = urllib.request.urlopen(sitemap_url)
-          xml_data = req.read()
+          # サイトマップから全URLを抽出（User-Agent指定でCloudflareの403を回避）
+          sitemap_req = urllib.request.Request(sitemap_url, headers=headers)
+          with urllib.request.urlopen(sitemap_req) as res:
+              xml_data = res.read()
+
           root = ET.fromstring(xml_data)
           ns = {'ns': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
           urls = [loc.text for loc in root.findall('.//ns:loc', ns) if loc.text]
@@ -40,13 +46,16 @@ jobs:
               "urlList": urls
           }
 
-          req = urllib.request.Request(
+          submit_req = urllib.request.Request(
               "https://api.indexnow.org/indexnow",
               data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json; charset=utf-8"},
+              headers={
+                  "Content-Type": "application/json; charset=utf-8",
+                  "User-Agent": headers["User-Agent"]
+              },
               method="POST"
           )
 
-          with urllib.request.urlopen(req) as res:
+          with urllib.request.urlopen(submit_req) as res:
               print("IndexNow Response Status:", res.status)
           PYEOF
